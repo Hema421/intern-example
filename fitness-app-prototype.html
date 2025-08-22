@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FitFlow - Mobile App Prototype</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+            background: #f5f5f5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .phone-frame {
+            width: 375px;
+            height: 812px;
+            background: #000;
+            border-radius: 40px;
+            padding: 10px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+        }
+
+        .screen {
+            width: 100%;
+            height: 100%;
+            background: white;
+            border-radius: 30px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .screen-content {
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            padding: 40px 24px;
+            position: relative;
+        }
+
+        .screen {
+            display: none;
+        }
+
+        .screen.active {
+            display: block;
+        }
+
+        /* Welcome Screen */
+        .welcome-screen {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-align: center;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 48px;
+            font-weight: bold;
+            margin-bottom: 16px;
+        }
+
+        .tagline {
+            font-size: 18px;
+            opacity: 0.9;
+            margin-bottom: 40px;
+        }
+
+        .cta-button {
+            background: white;
+            color: #667eea;
+            padding: 16px 48px;
+            border-radius: 30px;
+            font-size: 18px;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .cta-button:hover {
+            transform: scale(1.05);
+        }
+
+        /* Onboarding Screens */
+        .onboarding-screen {
+            background: white;
+            text-align: center;
+        }
+
+        .onboarding-image {
+            width: 200px;
+            height: 200px;
+            background: #f0f0f0;
+            border-radius: 20px;
+            margin: 40px auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 60px;
+        }
+
+        .onboarding-title {
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 16px;
+            color: #333;
+        }
+
+        .onboarding-description {
+            font-size: 16px;
+            color: #666;
+            line-height: 1.5;
+            margin-bottom: 40px;
+        }
+
+        .dots-container {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            margin-bottom: 40px;
+        }
+
+        .dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #ddd;
+        }
+
+        .dot.active {
+            background: #667eea;
+        }
+
+        /* Profile Setup */
+        .profile-setup {
+            background: white;
+        }
+
+        .screen-title {
+            font-size: 28px;
+            font-weight: bold;
+            margin-bottom: 8px;
+            color: #333;
+        }
+
+        .screen-subtitle {
+            font-size: 16px;
+            color: #666;
+            margin-bottom: 32px;
+        }
+
+        .input-group {
+            margin-bottom: 24px;
+        }
+
+        .input-label {
+            display: block;
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #333;
+        }
+
+        .text-input {
+            width: 100%;
+            padding: 16px;
+            border: 1px solid #ddd;
+            border-radius: 12px;
+            font-size: 16px;
+            transition: border-color 0.2s;
+        }
+
+        .text-input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .gender-selector {
+            display: flex;
+            gap: 12px;
+        }
+
+        .gender-option {
+            flex: 1;
+            padding: 16px;
+            border: 1px solid #ddd;
+            border-radius: 12px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .gender-option.selected {
+            background: #667eea;
+            color: white;
+            border-color: #667eea;
+        }
+
+        /* Goal Selection */
+        .goals-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin-bottom: 32px;
+        }
+
+        .goal-card {
+            padding: 24px;
+            border: 2px solid #f0f0f0;
+            border-radius: 16px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .goal-card:hover {
+            border-color: #667eea;
+        }
+
+        .goal-card.selected {
+            background: #667eea;
+            color: white;
+            border-color: #667eea;
+        }
+
+        .goal-icon {
+            font-size: 40px;
+            margin-bottom: 12px;
+        }
+
+        .goal-title {
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        /* Navigation */
+        .nav-buttons {
+            margin-top: auto;
+            display: flex;
+            gap: 12px;
+        }
+
+        .nav-button {
+            flex: 1;
+            padding: 16px;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            text-align: center;
+            transition: all 0.2s;
+        }
+
+        .primary-button {
+            background: #667eea;
+            color: white;
+            border: none;
+        }
+
+        .secondary-button {
+            background: transparent;
+            color: #667eea;
+            border: 1px solid #667eea;
+        }
+
+        .skip-button {
+            position: absolute;
+            top: 40px;
+            right: 24px;
+            color: #666;
+            text-decoration: none;
+            font-size: 16px;
+        }
+
+        /* UX Annotations */
+        .annotation {
+            position: absolute;
+            background: rgba(102, 126, 234, 0.1);
+            border: 1px dashed #667eea;
+            border-radius: 8px;
+            padding: 8px;
+            font-size: 12px;
+            color: #667eea;
+            max-width: 200px;
+            z-index: 10;
+        }
+
+        .annotation-1 {
+            top: 20px;
+            left: 20px;
+        }
+
+        .annotation-2 {
+            bottom: 120px;
+            right: 20px;
+        }
+
+        .progress-bar {
+            height: 4px;
+            background: #f0f0f0;
+            border-radius: 2px;
+            margin-bottom: 32px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: #667eea;
+            transition: width 0.3s ease;
+        }
+    </style>
+</head>
+<body>
+    <div class="phone-frame">
+        <div class="screen active" id="welcome">
+            <div class="screen-content welcome-screen">
+                <div class="annotation annotation-1">
+                    <strong>UX Decision:</strong> Gradient background creates emotional connection and energy association with fitness
+                </div>
+                <div class="logo">FitFlow</div>
+                <div class="tagline">Your Personal Fitness Companion</div>
+                <button class="cta-button" onclick="console.log('Get Started clicked'); nextScreen('onboarding1')">Get Started</button>
+            </div>
+        </div>
+
+        <div class="screen" id="onboarding1">
+            <div class="screen-content onboarding-screen">
+                <a href="#" class="skip-button" onclick="skipToProfile()">Skip</a>
+                <div class="onboarding-image">🏃‍♂️</div>
+                <div class="onboarding-title">Track Your Progress</div>
+                <div class="onboarding-description">
+                    Monitor your workouts, calories, and achievements all in one place with detailed analytics.
+                </div>
+                <div class="dots-container">
+                    <div class="dot active"></div>
+                    <div class="dot"></div>
+                    <div class="dot"></div>
+                </div>
+                <div class="nav-buttons">
+                    <button class="nav-button primary-button" onclick="nextScreen('onboarding2')">Next</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="screen" id="onboarding2">
+            <div class="screen-content onboarding-screen">
+                <a href="#" class="skip-button" onclick="skipToProfile()">Skip</a>
+                <div class="onboarding-image">🎯</div>
+                <div class="onboarding-title">Set Smart Goals</div>
+                <div class="onboarding-description">
+                    Get personalized recommendations based on your fitness level and create achievable milestones.
+                </div>
+                <div class="dots-container">
+                    <div class="dot"></div>
+                    <div class="dot active"></div>
+                    <div class="dot"></div>
+                </div>
+                <div class="nav-buttons">
+                    <button class="nav-button secondary-button" onclick="prevScreen('onboarding1')">Back</button>
+                    <button class="nav-button primary-button" onclick="nextScreen('onboarding3')">Next</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="screen" id="onboarding3">
+            <div class="screen-content onboarding-screen">
+                <a href="#" class="skip-button" onclick="skipToProfile()">Skip</a>
+                <div class="onboarding-image">👥</div>
+                <div class="onboarding-title">Join the Community</div>
+                <div class="onboarding-description">
+                    Connect with like-minded individuals, share achievements, and stay motivated together.
+                </div>
+                <div class="dots-container">
+                    <div class="dot"></div>
+                    <div class="dot"></div>
+                    <div class="dot active"></div>
+                </div>
+                <div class="nav-buttons">
+                    <button class="nav-button secondary-button" onclick="prevScreen('onboarding2')">Back</button>
+                    <button class="nav-button primary-button" onclick="nextScreen('profile')">Get Started</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="screen" id="profile">
+            <div class="screen-content profile-setup">
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: 25%"></div>
+                </div>
+                <div class="screen-title">Tell us about yourself</div>
+                <div class="screen-subtitle">This helps us create a personalized experience for you</div>
+                
+                <div class="input-group">
+                    <label class="input-label">What's your name?</label>
+                    <input type="text" class="text-input" placeholder="Enter your name" id="userName">
+                </div>
+
+                <div class="input-group">
+                    <label class="input-label">What's your age?</label>
+                    <input type="number" class="text-input" placeholder="Enter your age" id="userAge">
+                </div>
+
+                <div class="input-group">
+                    <label class="input-label">Gender</label>
+                    <div class="gender-selector">
+                        <div class="gender-option" onclick="selectGender(this, 'male')">Male</div>
+                        <div class="gender-option" onclick="selectGender(this, 'female')">Female</div>
+                        <div class="gender-option" onclick="selectGender(this, 'other')">Other</div>
+                    </div>
+                </div>
+
+                <div class="nav-buttons">
+                    <button class="nav-button primary-button" onclick="nextScreen('goals')">Continue</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="screen" id="goals">
+            <div class="screen-content profile-setup">
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: 75%"></div>
+                </div>
+                <div class="screen-title">What are your fitness goals?</div>
+                <div class="screen-subtitle">Select all that apply - you can always change these later</div>
+                
+                <div class="goals-grid">
+                    <div class="goal-card" onclick="selectGoal(this, 'weight-loss')">
+                        <div class="goal-icon">⚖️</div>
+                        <div class="goal-title">Weight Loss</div>
+                    </div>
+                    <div class="goal-card" onclick="selectGoal(this, 'muscle-gain')">
+                        <div class="goal-icon">💪</div>
+                        <div class="goal-title">Muscle Gain</div>
+                    </div>
+                    <div class="goal-card" onclick="selectGoal(this, 'endurance')">
+                        <div class="goal-icon">🏃‍♂️</div>
+                        <div class="goal-title">Endurance</div>
+                    </div>
+                    <div class="goal-card" onclick="selectGoal(this, 'flexibility')">
+                        <div class="goal-icon">🧘‍♀️</div>
+                        <div class="goal-title">Flexibility</div>
+                    </div>
+                    <div class="goal-card" onclick="selectGoal(this, 'general-fitness')">
+                        <div class="goal-icon">🌟</div>
+                        <div class="goal-title">General Fitness</div>
+                    </div>
+                    <div class="goal-card" onclick="selectGoal(this, 'stress-relief')">
+                        <div class="goal-icon">😌</div>
+                        <div class="goal-title">Stress Relief</div>
+                    </div>
+                </div>
+
+                <div class="nav-buttons">
+                    <button class="nav-button secondary-button" onclick="prevScreen('profile')">Back</button>
+                    <button class="nav-button primary-button" onclick="completeOnboarding()">Start Journey</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="screen" id="complete">
+            <div class="screen-content welcome-screen">
+                <div class="onboarding-image" style="background: transparent; font-size: 80px;">🎉</div>
+                <div class="screen-title" style="color: white;">Welcome aboard!</div>
+                <div class="screen-subtitle" style="color: white; opacity: 0.9;">
+                    Your personalized fitness journey starts now. Let's make it happen!
+                </div>
+                <button class="cta-button" onclick="restartJourney()">Start Over (Demo)</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let selectedGender = null;
+        let selectedGoals = [];
+
+        function nextScreen(screenId) {
+            console.log(`Navigating to: ${screenId}`); // Added log for debugging
+            console.log(`Navigating to: ${screenId}`); // Added log for debugging
+            document.querySelectorAll('.screen').forEach(screen => {
+                screen.classList.remove('active');
+            });
+            document.getElementById(screenId).classList.add('active');
+        }
+
+        function prevScreen(screenId) {
+            nextScreen(screenId);
+        }
+
+        function skipToProfile() {
+            nextScreen('profile');
+        }
+
+        function selectGender(element, gender) {
+            document.querySelectorAll('.gender-option').forEach(option => {
+                option.classList.remove('selected');
+            });
+            element.classList.add('selected');
+            selectedGender = gender;
+        }
+
+        function selectGoal(element, goal) {
+            if (element.classList.contains('selected')) {
+                element.classList.remove('selected');
+                selectedGoals = selectedGoals.filter(g => g !== goal);
+            } else {
+                element.classList.add('selected');
+                selectedGoals.push(goal);
+            }
+        }
+
+        function completeOnboarding() {
+            const name = document.getElementById('userName').value;
+            const age = document.getElementById('userAge').value;
+            
+            if (!name || !age || !selectedGender || selectedGoals.length === 0) {
+                alert('Please complete all fields and select at least one goal');
+                return;
+            }
+            
+            console.log('User Profile:', {
+                name,
+                age,
+                gender: selectedGender,
+                goals: selectedGoals
+            });
+            
+            nextScreen('complete');
+        }
+
+        function restartJourney() {
+            selectedGender = null;
+            selectedGoals = [];
+            document.getElementById('userName').value = '';
+            document.getElementById('userAge').value = '';
+            document.querySelectorAll('.selected').forEach(el => el.classList.remove('selected'));
+            nextScreen('welcome');
+        }
+
+        // Add keyboard navigation
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight') {
+                const activeScreen = document.querySelector('.screen.active');
+                if (activeScreen.id === 'welcome') nextScreen('onboarding1');
+                else if (activeScreen.id === 'onboarding1') nextScreen('onboarding2');
+                else if (activeScreen.id === 'onboarding2') nextScreen('onboarding3');
+                else if (activeScreen.id === 'onboarding3') nextScreen('profile');
+                else if (activeScreen.id === 'profile') nextScreen('goals');
+            } else if (e.key === 'ArrowLeft') {
+                const activeScreen = document.querySelector('.screen.active');
+                if (activeScreen.id === 'onboarding2') prevScreen('onboarding1');
+                else if (activeScreen.id === 'onboarding3') prevScreen('onboarding2');
+                else if (activeScreen.id === 'profile') skipToProfile();
+                else if (activeScreen.id === 'goals') prevScreen('profile');
+            }
+        });
+    </script>
+</body>
+</html>

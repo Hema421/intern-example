@@ -1,0 +1,814 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>📮 India Post - Your Trusted Postal Partner</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: linear-gradient(135deg, #ffffff 0%, #fef2f2 50%, #ffffff 100%);
+      color: #1f2937;
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    /* Header */
+    .header {
+      background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
+      color: white;
+      padding: 1.5rem 0;
+      box-shadow: 0 4px 20px rgba(220, 38, 38, 0.3);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .header-content {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .logo-section {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .logo-icon {
+      font-size: 2.5rem;
+      animation: bounce 2s infinite;
+    }
+
+    .logo-text h1 {
+      font-size: 2rem;
+      font-weight: 800;
+      margin-bottom: 0.25rem;
+      text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+
+    .tagline {
+      font-size: 0.9rem;
+      opacity: 0.9;
+      font-weight: 500;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .language-selector {
+      position: relative;
+    }
+
+    .language-btn {
+      background: rgba(255,255,255,0.2);
+      border: 1px solid rgba(255,255,255,0.3);
+      color: white;
+      padding: 0.5rem 1rem;
+      border-radius: 8px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-weight: 500;
+      transition: all 0.3s ease;
+    }
+
+    .language-btn:hover {
+      background: rgba(255,255,255,0.3);
+    }
+
+    .language-dropdown {
+      position: absolute;
+      top: 100%;
+      right: 0;
+      background: white;
+      border: 1px solid #fee2e2;
+      border-radius: 8px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+      min-width: 120px;
+      display: none;
+      z-index: 1000;
+    }
+
+    .language-dropdown.show {
+      display: block;
+    }
+
+    .language-option {
+      padding: 0.75rem 1rem;
+      color: #374151;
+      cursor: pointer;
+      transition: background 0.2s ease;
+      border-bottom: 1px solid #f3f4f6;
+    }
+
+    .language-option:last-child {
+      border-bottom: none;
+    }
+
+    .language-option:hover {
+      background: #fef2f2;
+      color: #dc2626;
+    }
+
+    .contact-info {
+      font-size: 0.85rem;
+      text-align: right;
+    }
+
+    .contact-info p {
+      margin-bottom: 0.25rem;
+    }
+
+    /* Navigation */
+    .nav-container {
+      background: white;
+      border-bottom: 3px solid #dc2626;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+
+    .nav-content {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+
+    .main-nav {
+      display: flex;
+      gap: 2rem;
+      padding: 1rem 0;
+      overflow-x: auto;
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.75rem 1.5rem;
+      background: white;
+      border: 2px solid #fee2e2;
+      border-radius: 12px;
+      text-decoration: none;
+      color: #dc2626;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      white-space: nowrap;
+    }
+
+    .nav-item:hover {
+      background: #dc2626;
+      color: white;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(220, 38, 38, 0.3);
+    }
+
+    .nav-icon {
+      font-size: 1.2rem;
+    }
+
+    /* Main Content */
+    .main-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 3rem 2rem;
+      display: grid;
+      grid-template-columns: 1fr 350px;
+      gap: 3rem;
+    }
+
+    /* Tracking Section */
+    .tracking-card {
+      background: white;
+      border-radius: 20px;
+      padding: 2.5rem;
+      box-shadow: 0 10px 40px rgba(220, 38, 38, 0.1);
+      border: 1px solid #fee2e2;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .tracking-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, #dc2626, #ef4444, #dc2626);
+    }
+
+    .card-header {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+
+    .card-title {
+      font-size: 2rem;
+      font-weight: 700;
+      color: #dc2626;
+      margin-bottom: 0.5rem;
+    }
+
+    .card-subtitle {
+      color: #6b7280;
+      font-size: 1.1rem;
+    }
+
+    .tracking-form {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .radio-group {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+    }
+
+    .radio-option {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 1rem 1.5rem;
+      background: #fef2f2;
+      border: 2px solid #fee2e2;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .radio-option:hover {
+      border-color: #dc2626;
+      background: #fef2f2;
+    }
+
+    .radio-option input[type="radio"] {
+      accent-color: #dc2626;
+    }
+
+    .form-input {
+      width: 100%;
+      padding: 1.25rem 1.5rem;
+      border: 2px solid #fee2e2;
+      border-radius: 12px;
+      font-size: 1.1rem;
+      font-weight: 500;
+      background: #fefefe;
+      transition: all 0.3s ease;
+    }
+
+    .form-input:focus {
+      outline: none;
+      border-color: #dc2626;
+      box-shadow: 0 0 0 4px rgba(220, 38, 38, 0.1);
+      transform: translateY(-1px);
+    }
+
+    .captcha-section {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      justify-content: center;
+      padding: 1rem;
+      background: #fef2f2;
+      border-radius: 12px;
+      border: 2px solid #fee2e2;
+    }
+
+    .captcha-question {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: #dc2626;
+    }
+
+    .captcha-input {
+      width: 80px;
+      padding: 0.75rem;
+      text-align: center;
+      border: 2px solid #fee2e2;
+      border-radius: 8px;
+      font-size: 1.1rem;
+      font-weight: 700;
+    }
+
+    .track-button {
+      background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
+      color: white;
+      border: none;
+      padding: 1.25rem 2rem;
+      border-radius: 12px;
+      font-size: 1.2rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 8px 20px rgba(220, 38, 38, 0.3);
+    }
+
+    .track-button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 30px rgba(220, 38, 38, 0.4);
+    }
+
+    .helpline {
+      text-align: center;
+      margin-top: 1.5rem;
+      padding: 1rem;
+      background: #fef2f2;
+      border-radius: 12px;
+      color: #dc2626;
+      font-weight: 600;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .sidebar-card {
+      background: white;
+      border-radius: 16px;
+      padding: 1.5rem;
+      box-shadow: 0 4px 20px rgba(220, 38, 38, 0.1);
+      border: 1px solid #fee2e2;
+    }
+
+    .sidebar-title {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: #dc2626;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .service-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .service-item {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.75rem;
+      background: #fefefe;
+      border: 1px solid #fee2e2;
+      border-radius: 8px;
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+
+    .service-item:hover {
+      background: #fef2f2;
+      border-color: #dc2626;
+      transform: translateX(4px);
+    }
+
+    .service-icon {
+      font-size: 1.1rem;
+    }
+
+    .service-text {
+      font-weight: 500;
+      color: #374151;
+    }
+
+    .queue-times {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .queue-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.5rem 0;
+    }
+
+    .wait-time {
+      padding: 0.25rem 0.75rem;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .wait-time.low {
+      background: #dcfce7;
+      color: #166534;
+    }
+
+    .wait-time.medium {
+      background: #fef3c7;
+      color: #92400e;
+    }
+
+    .wait-time.high {
+      background: #fecaca;
+      color: #991b1b;
+    }
+
+    /* Services Grid */
+    .services-section {
+      grid-column: 1 / -1;
+      margin-top: 2rem;
+    }
+
+    .services-header {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+
+    .services-title {
+      font-size: 2.5rem;
+      font-weight: 800;
+      color: #dc2626;
+      margin-bottom: 0.5rem;
+    }
+
+    .services-subtitle {
+      font-size: 1.2rem;
+      color: #6b7280;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+    }
+
+    .service-card {
+      background: white;
+      border-radius: 20px;
+      padding: 2rem;
+      text-align: center;
+      box-shadow: 0 8px 30px rgba(220, 38, 38, 0.1);
+      border: 1px solid #fee2e2;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .service-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, #dc2626, #ef4444);
+      transform: scaleX(0);
+      transition: transform 0.3s ease;
+    }
+
+    .service-card:hover::before {
+      transform: scaleX(1);
+    }
+
+    .service-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 20px 50px rgba(220, 38, 38, 0.2);
+    }
+
+    .service-card-icon {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+      display: block;
+    }
+
+    .service-card-title {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: #dc2626;
+      margin-bottom: 0.75rem;
+    }
+
+    .service-card-desc {
+      color: #6b7280;
+      margin-bottom: 1.5rem;
+      line-height: 1.6;
+    }
+
+    .service-button {
+      background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
+      color: white;
+      border: none;
+      padding: 0.75rem 1.5rem;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .service-button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(220, 38, 38, 0.3);
+    }
+
+    /* Animations */
+    @keyframes bounce {
+      0%, 20%, 50%, 80%, 100% {
+        transform: translateY(0);
+      }
+      40% {
+        transform: translateY(-10px);
+      }
+      60% {
+        transform: translateY(-5px);
+      }
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .main-container {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+        padding: 2rem 1rem;
+      }
+
+      .header-content {
+        flex-direction: column;
+        text-align: center;
+        gap: 1rem;
+      }
+
+      .main-nav {
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+
+      .radio-group {
+        flex-direction: column;
+      }
+
+      .captcha-section {
+        flex-direction: column;
+        gap: 0.75rem;
+      }
+
+      .services-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+  
+  <script>
+    function toggleLanguage() {
+      const dropdown = document.getElementById('languageDropdown');
+      dropdown.classList.toggle('show');
+    }
+    
+    function selectLanguage(language, flag) {
+      const btn = document.querySelector('.language-btn');
+      btn.innerHTML = `${flag} ${language} ▼`;
+      document.getElementById('languageDropdown').classList.remove('show');
+    }
+    
+    // Close dropdown when clicking outside
+    window.onclick = function(event) {
+      if (!event.target.matches('.language-btn')) {
+        const dropdown = document.getElementById('languageDropdown');
+        if (dropdown.classList.contains('show')) {
+          dropdown.classList.remove('show');
+        }
+      }
+    }
+  </script>
+</head>
+<body>
+  <!-- Header -->
+  <header class="header">
+    <div class="header-content">
+      <div class="logo-section">
+        <span class="logo-icon">📮</span>
+        <div class="logo-text">
+          <h1>India Post</h1>
+          <span class="tagline">Your Trusted Postal Partner</span>
+        </div>
+      </div>
+      <div class="header-actions">
+        <div class="language-selector">
+          <button class="language-btn" onclick="toggleLanguage()">
+            🌐 English ▼
+          </button>
+          <div class="language-dropdown" id="languageDropdown">
+            <div class="language-option" onclick="selectLanguage('English', '🇺🇸')">
+              🇺🇸 English
+            </div>
+            <div class="language-option" onclick="selectLanguage('हिंदी', '🇮🇳')">
+              🇮🇳 हिंदी
+            </div>
+            <div class="language-option" onclick="selectLanguage('বাংলা', '🇧🇩')">
+              🇧🇩 বাংলা
+            </div>
+            <div class="language-option" onclick="selectLanguage('தமிழ்', '🇮🇳')">
+              🇮🇳 தமிழ்
+            </div>
+          </div>
+        </div>
+        <div class="contact-info">
+          <p>🌐 www.indiapost.gov.in</p>
+          <p>📞 Toll Free: 1800 180 52 32</p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Navigation -->
+  <nav class="nav-container">
+    <div class="nav-content">
+      <div class="main-nav">
+        <a href="#" class="nav-item">
+          <span class="nav-icon">🔍</span>
+          Track & Trace
+        </a>
+        <a href="#" class="nav-item">
+          <span class="nav-icon">💳</span>
+          Banking
+        </a>
+        <a href="#" class="nav-item">
+          <span class="nav-icon">🛡️</span>
+          Insurance
+        </a>
+        <a href="#" class="nav-item">
+          <span class="nav-icon">📦</span>
+          Services
+        </a>
+        <a href="#" class="nav-item">
+          <span class="nav-icon">💬</span>
+          Support
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <div class="main-container">
+    <!-- Tracking Section -->
+    <div class="tracking-card">
+      <div class="card-header">
+        <h2 class="card-title">🔍 Track Your Package</h2>
+        <p class="card-subtitle">Enter your tracking number for real-time updates</p>
+      </div>
+      
+      <form class="tracking-form">
+        <div class="radio-group">
+          <label class="radio-option">
+            <input type="radio" name="trackType" value="consignment" checked>
+            <span>📦 Consignment</span>
+          </label>
+          <label class="radio-option">
+            <input type="radio" name="trackType" value="complaint">
+            <span>📝 Complaint</span>
+          </label>
+        </div>
+        
+        <input type="text" class="form-input" placeholder="Enter Consignment Number" required>
+        
+        <div class="captcha-section">
+          <span class="captcha-question">🤖 6 + 8 = </span>
+          <input type="text" class="captcha-input" placeholder="?" required>
+        </div>
+        
+        <button type="submit" class="track-button">
+          🚀 Track Now
+        </button>
+      </form>
+      
+      <div class="helpline">
+        📞 Need Help? <strong>Toll Free: 1800 180 52 32</strong>
+      </div>
+    </div>
+
+    <!-- Sidebar -->
+    <div class="sidebar">
+      <div class="sidebar-card">
+        <h3 class="sidebar-title">🚚 Quick Services</h3>
+        <div class="service-list">
+          <div class="service-item">
+            <span class="service-icon">⚡</span>
+            <span class="service-text">Express Delivery</span>
+          </div>
+          <div class="service-item">
+            <span class="service-icon">📦</span>
+            <span class="service-text">Standard Parcel</span>
+          </div>
+          <div class="service-item">
+            <span class="service-icon">🌍</span>
+            <span class="service-text">International</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="sidebar-card">
+        <h3 class="sidebar-title">🕰️ Opening Hours</h3>
+        <div class="service-list">
+          <div class="service-item">
+            <span class="service-text">Mon-Fri: 9:00 AM - 6:00 PM</span>
+          </div>
+          <div class="service-item">
+            <span class="service-text">Saturday: 9:00 AM - 2:00 PM</span>
+          </div>
+          <div class="service-item">
+            <span class="service-text">Sunday: Closed</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="sidebar-card">
+        <h3 class="sidebar-title">🔄 Live Queue Times</h3>
+        <div class="queue-times">
+          <div class="queue-item">
+            <span>📦 Parcel Counter</span>
+            <span class="wait-time low">5 min</span>
+          </div>
+          <div class="queue-item">
+            <span>💳 Banking</span>
+            <span class="wait-time medium">12 min</span>
+          </div>
+          <div class="queue-item">
+            <span>📮 General</span>
+            <span class="wait-time high">20 min</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Services Section -->
+    <div class="services-section">
+      <div class="services-header">
+        <h2 class="services-title">🌟 Popular Services</h2>
+        <p class="services-subtitle">Everything you need, just a click away</p>
+      </div>
+      
+      <div class="services-grid">
+        <div class="service-card">
+          <span class="service-card-icon">📦</span>
+          <h3 class="service-card-title">Quick Booking</h3>
+          <p class="service-card-desc">Book parcels instantly with our streamlined process</p>
+          <button class="service-button">Book Now</button>
+        </div>
+        
+        <div class="service-card">
+          <span class="service-card-icon">💰</span>
+          <h3 class="service-card-title">Smart Banking</h3>
+          <p class="service-card-desc">Access banking services and manage your finances</p>
+          <button class="service-button">Explore</button>
+        </div>
+        
+        <div class="service-card">
+          <span class="service-card-icon">🛡️</span>
+          <h3 class="service-card-title">Insurance</h3>
+          <p class="service-card-desc">Protect your packages and secure your future</p>
+          <button class="service-button">Get Quote</button>
+        </div>
+        
+        <div class="service-card">
+          <span class="service-card-icon">🗺️</span>
+          <h3 class="service-card-title">Find Offices</h3>
+          <p class="service-card-desc">📍 15,000+ locations<br>🔍 Locate nearest branch</p>
+          <button class="service-button">Find Now</button>
+        </div>
+        
+        <div class="service-card">
+          <span class="service-card-icon">📞</span>
+          <h3 class="service-card-title">Contact Staff</h3>
+          <p class="service-card-desc">Get instant help from our customer service team</p>
+          <button class="service-button">Contact Now</button>
+        </div>
+        
+        <div class="service-card">
+          <span class="service-card-icon">⭐</span>
+          <h3 class="service-card-title">Customer Feedback</h3>
+          <p class="service-card-desc">Share your experience and help us improve our services</p>
+          <button class="service-button">Give Feedback</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
